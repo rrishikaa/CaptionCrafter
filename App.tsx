@@ -2,7 +2,7 @@ import React, { useState, useCallback } from 'react';
 import { generateSocialContent } from './services/gemini';
 import { fileToBase64 } from './utils/file';
 import type { ApiResponseItem } from './types';
-import { LoaderIcon } from './components/Icons';
+import { LoaderIcon, RegenerateIcon } from './components/Icons';
 import { ResultDisplay } from './components/ResultDisplay';
 
 const App: React.FC = () => {
@@ -38,7 +38,10 @@ const App: React.FC = () => {
 
     setIsLoading(true);
     setError(null);
-    setGeneratedContent(null);
+    // Don't clear generated content on regenerate, just replace it after fetch
+    if (!generatedContent) {
+      setGeneratedContent(null);
+    }
 
     try {
       const base64Image = await fileToBase64(imageFile);
@@ -52,14 +55,13 @@ const App: React.FC = () => {
     } finally {
       setIsLoading(false);
     }
-  }, [imageFile, userContext, vibe]);
+  }, [imageFile, userContext, vibe, generatedContent]);
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8 font-inter">
       <main className="w-full max-w-2xl mx-auto flex flex-col items-center gap-8">
         <header className="text-center">
            <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-white font-poppins mb-2 sparkle">
-            
              ✨ CaptionCrafter
            </h1>
           <p className="text-white/80 text-lg">Your Insta Caption Genie ✨</p>
@@ -120,22 +122,27 @@ const App: React.FC = () => {
           <button
             onClick={handleGenerate}
             disabled={isLoading || !imageFile}
-            className="w-full flex items-center justify-center gap-3 bg-gradient-to-r from-pink-500 to-orange-400 text-white font-bold text-lg py-4 px-4 rounded-xl hover:shadow-lg hover:shadow-orange-500/50 hover:scale-105  disabled:cursor-not-allowed transition-all duration-300 transform active:scale-95 text-white"
+            className="w-full flex items-center justify-center gap-3 bg-gradient-to-r from-pink-500 to-orange-400 text-white font-bold text-lg py-4 px-4 rounded-xl hover:shadow-lg hover:shadow-orange-500/50 hover:scale-105 disabled:opacity-80 disabled:cursor-not-allowed transition-all duration-300 transform active:scale-95 "
           >
             {isLoading ? (
               <>
                 <LoaderIcon className="animate-spin h-6 w-6" />
-                Generating...
+                {generatedContent ? 'Regenerating...' : 'Generating...'}
+              </>
+            ) : generatedContent ? (
+              <>
+                <RegenerateIcon className="h-6 w-6" />
+                Regenerate
               </>
             ) : (
-              "✨ Generate My Caption "
+              "✨ Generate My Caption 🎶🔥"
             )}
           </button>
         </div>
         
         {/* Output Section */}
         <div className="w-full">
-            {isLoading && (
+            {isLoading && !generatedContent && (
                 <div className="text-center text-white/80 bg-white/5 p-8 rounded-2xl">
                     <LoaderIcon className="animate-spin h-8 w-8 mx-auto mb-3" />
                     <p className="font-medium">Unleashing creativity...</p>
@@ -148,7 +155,7 @@ const App: React.FC = () => {
                    <p className="text-sm">{error}</p>
                 </div>
             )}
-            {generatedContent && !isLoading && !error && (
+            {generatedContent && !error && (
                  <ResultDisplay content={generatedContent} />
             )}
         </div>
