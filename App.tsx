@@ -5,6 +5,7 @@ import type { ApiResponseItem } from './types';
 import { LoaderIcon, RegenerateIcon } from './components/Icons';
 import { ResultDisplay } from './components/ResultDisplay';
 
+
 const App: React.FC = () => {
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
@@ -59,11 +60,16 @@ const App: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8 font-inter">
-      <main className="w-full max-w-2xl mx-auto flex flex-col items-center gap-8">
+      <main className="w-full max-w-2xl mx-auto flex flex-col items-center gap-8 ">
         <header className="text-center">
-           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-white font-poppins mb-2 sparkle">
-             ✨ CaptionCrafter
-           </h1>
+         <h1 className="flex items-center mt-16 justify-center gap-2 text-4xl sm:text-5xl font-bold tracking-tight text-white font-poppins mb-2 ">
+            <img
+              src="/instagram.svg"
+              alt="CaptionCrafter Logo"
+              className="w-10 h-10 sm:w-12 sm:h-12 object-contain"
+            />
+            CaptionCrafter
+          </h1>
           <p className="text-white/80 text-lg">Your Insta Caption Genie ✨</p>
           <p className="text-white/60">Turn your moments into magic with AI ✨📸</p>
         </header>
@@ -122,7 +128,7 @@ const App: React.FC = () => {
           <button
             onClick={handleGenerate}
             disabled={isLoading || !imageFile}
-            className="w-full flex items-center justify-center gap-3 bg-gradient-to-r from-pink-500 to-orange-400 text-white font-bold text-lg py-4 px-4 rounded-xl hover:shadow-lg hover:shadow-orange-500/50 hover:scale-105 disabled:opacity-80 disabled:cursor-not-allowed transition-all duration-300 transform active:scale-95 "
+            className="w-full flex items-center justify-center gap-3 bg-gradient-to-r from-pink-500 to-orange-400 text-white font-bold text-lg py-4 px-4 rounded-xl hover:shadow-lg hover:shadow-orange-500/50 hover:scale-105 disabled:opacity-80 disabled:cursor-not-allowed transition-all duration-300 transform active:scale-95"
           >
             {isLoading ? (
               <>
